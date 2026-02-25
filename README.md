@@ -27,6 +27,19 @@ npm install
 
 `npm install` installs Node.js dependencies (currently `@mermaid-js/mermaid-cli` for Mermaid diagram validation in figure processing).
 
+### Password protection (optional)
+
+Set `INGESTLAB_PASSWORD` to gate all access behind a login page. When unset, the app runs open as before.
+
+```bash
+# .env
+INGESTLAB_PASSWORD=mysecret
+# Optional: stable secret for cookie signing across restarts (auto-generated if unset)
+INGESTLAB_SECRET_KEY=some-random-hex
+```
+
+Sessions last 7 days via signed HTTP-only cookies. All routes — UI, API, and document files — are protected. `/healthz` remains public for health checks. A logout button appears in the header when auth is active.
+
 ### Unstructured Partition (API) credentials (Legacy)
 
 > **Deprecated:** This section is for legacy reference only. Use Azure Document Intelligence for new extractions.
@@ -121,6 +134,7 @@ Outputs for Azure extractions live under `outputs/azure/document_intelligence/` 
 
 ## Release history
 
+- **v8.0.0 (2026-02-25)** – **Password protection**: Opt-in authentication via `INGESTLAB_PASSWORD` env var. All routes (UI, API, document files, admin/PaC) gated behind login when set. Signed-cookie sessions (7 days), no new dependencies. Logout button auto-shown in header. `/healthz` stays public.
 - **v7.3.0 (2026-02-19)** – **Spreadsheet figure processing**: Spreadsheets with embedded images now flow through the vision pipeline (SAM3 + Mermaid). Base64-encoded figures decoded and processed alongside PDF figures. "Analyze figures with AI" toggle enabled for spreadsheets. Extraction progress shows Figures stage.
 - **v7.2.0 (2026-02-19)** – **Language-aware chunking & table row spans**: Auto-detects document language to set optimal `chars_per_token` (Arabic=2.0, English=4.0) with language hint in chunker modal. Split table chunks show "Rows X–Y of Z" badges. Internal developer flags hidden via `x-internal` schema annotation. PaC updated with semantic HTML table splitting (`<thead>` repetition) and metadata copy fix.
 - **v7.1.0 (2026-02-19)** – **Preference persistence & modification indicators**: Extraction and chunker modals remember settings across sessions via localStorage. Blue dot markers show which fields differ from defaults. One-click reset buttons to restore factory settings. Consistent Advanced section styling.

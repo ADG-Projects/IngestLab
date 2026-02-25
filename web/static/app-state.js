@@ -137,6 +137,10 @@ function refreshDirectionalElements() {
 
 async function fetchJSON(url) {
   const r = await fetch(url);
+  if (r.status === 401) {
+    window.location.href = '/login';
+    throw new Error('Authentication required');
+  }
   if (!r.ok) throw new Error(`Fetch failed: ${r.status}`);
   return r.json();
 }

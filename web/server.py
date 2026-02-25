@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import Any, Dict
 
 from fastapi import FastAPI
@@ -59,6 +60,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+# --- Optional password protection (opt-in via INGESTLAB_PASSWORD) -----------
+if os.getenv("INGESTLAB_PASSWORD"):
+    from .auth import AuthMiddleware, auth_router as _auth_router
+
+    app.add_middleware(AuthMiddleware)
+    app.include_router(_auth_router)
+# ---------------------------------------------------------------------------
 
 
 @app.get("/healthz")
