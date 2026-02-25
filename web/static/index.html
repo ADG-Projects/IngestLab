@@ -81,7 +81,7 @@
       <div class="header-left">
         <div class="title-stack">
           <h1>IngestLab</h1>
-<span class="version-badge" id="versionBadge" title="What's new">v7.3.0</span>
+<span class="version-badge" id="versionBadge" title="What's new">v8.0.0</span>
         </div>
         <div class="view-tabs" role="tablist" aria-label="Primary view">
           <button id="viewTabInspect" class="tab active" data-view="inspect" role="tab" aria-selected="true">Inspect</button>
@@ -658,6 +658,14 @@
           <button id="closeWhatsNew" class="btn">Close</button>
         </div>
         <div class="whats-new-body">
+          <div class="version-section">
+            <h3 class="version-header">v8.0.0 <span class="version-date">2026-02-25</span></h3>
+            <ul>
+              <li><strong>Password protection</strong>: Set <code>INGESTLAB_PASSWORD</code> to gate all access (UI, API, documents, admin) behind a login page with 7-day signed-cookie sessions</li>
+              <li><strong>Opt-in</strong>: Leave the env var unset and the app runs open as before — zero changes to existing workflows</li>
+              <li><strong>Logout button</strong>: Appears in the header automatically when auth is active</li>
+            </ul>
+          </div>
           <div class="version-section">
             <h3 class="version-header">v7.3.0 <span class="version-date">2026-02-19</span></h3>
             <ul>

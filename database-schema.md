@@ -19,6 +19,7 @@ Source PDFs are read from a configurable directory:
 
 ## Version history
 
+- **v8.0.0 (2026-02-25)** – Password protection: opt-in via `INGESTLAB_PASSWORD`. ASGI middleware intercepts all requests; signed-cookie sessions (HMAC-SHA256, 7-day expiry). No new data artifacts — session state is cookie-only. `/healthz` remains public. `/api/auth-status` returns `{"auth_enabled": true}` when active.
 - **v7.3.0 (2026-02-19)** – Spreadsheet figure processing: base64-encoded figures from SpreadsheetExtractor decoded and routed through vision pipeline. Frontend enables figure analysis toggle for spreadsheets. Extraction progress pipeline includes Figures stage for spreadsheets.
 - **v7.2.0 (2026-02-19)** – Language-aware chunking: `/api/chunkers` returns `chars_per_token_by_language` mapping, `/api/chunk` auto-injects `chars_per_token` based on detected language. Table row span (`segment_row_span`) emitted independently of bbox. Full table HTML loaded from sibling `.elements.jsonl` for accurate row span matching. `x-internal` properties filtered from chunker schema.
 - **v7.1.0 (2026-02-19)** – Preference persistence & modification indicators: extraction and chunker modals remember settings via localStorage, blue dot markers for modified fields, reset-to-defaults buttons, consistent Advanced section styling.
