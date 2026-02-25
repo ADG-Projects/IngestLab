@@ -200,6 +200,7 @@ async def login_submit(password: str = Form(...)):
         _make_session_cookie(),
         max_age=SESSION_MAX_AGE,
         httponly=True,
+        secure=True,
         samesite="lax",
         path="/",
     )
