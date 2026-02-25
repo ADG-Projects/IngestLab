@@ -27,6 +27,19 @@ npm install
 
 `npm install` installs Node.js dependencies (currently `@mermaid-js/mermaid-cli` for Mermaid diagram validation in figure processing).
 
+### Password protection (optional)
+
+Set `INGESTLAB_PASSWORD` to gate all access behind a login page. When unset, the app runs open as before.
+
+```bash
+# .env
+INGESTLAB_PASSWORD=mysecret
+# Optional: stable secret for cookie signing across restarts (auto-generated if unset)
+INGESTLAB_SECRET_KEY=some-random-hex
+```
+
+Sessions last 7 days via signed HTTP-only cookies. All routes — UI, API, and document files — are protected. `/healthz` remains public for health checks. A logout button appears in the header when auth is active.
+
 ### Unstructured Partition (API) credentials (Legacy)
 
 > **Deprecated:** This section is for legacy reference only. Use Azure Document Intelligence for new extractions.
