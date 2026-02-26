@@ -15,7 +15,7 @@ dependencies = [
     "pypdf",
     "openai",
     # PolicyAsCode extractors and figure processing
-    "brd-to-opa-pipeline @ git+https://github.com/kyndryl-agentic-ai/PolicyAsCode.git@feature/chunking-visualizer-integration",
+    "brd-to-opa-pipeline @ git+https://github.com/kyndryl-agentic-ai/PolicyAsCode.git@1ec3be01f419c80c43b497f808e05d5677b05ea8",
     # Required for figure processing (FigureProcessor)
     "pymupdf>=1.26.7",
     "opencv-python>=4.13.0.90",
